@@ -6,16 +6,6 @@ Upload PDF, TXT, CSV or Excel files and ask questions in natural language. Answe
 
 ---
 
-## What I built
-
-> **TODO before publishing: replace this section with your own, specific list.** Interviewers read it first. Be exact about what is yours and what came from the course starter. Example format:
-
-- Built by me: [e.g. ingestion pipeline for CSV/Excel with row and sheet metadata, chunking with overlap, the Validator agent's citation check, the pytest suite]
-- Adapted from the course starter: [e.g. frontend layout, sample documents in `data_to_upload/`]
-- Changed or extended: [e.g. swapped in local sentence-transformers embeddings, added file-size and type validation]
-
----
-
 ## How it works
 
 ```mermaid
@@ -59,7 +49,7 @@ The execution summary (planned query, chunks retrieved, validation result) is re
 
 | Decision | Why |
 |---|---|
-| Chunk size 1000 / overlap 200 (configurable) | Keeps each chunk about a paragraph or two while avoiding cut-off facts at boundaries. [add your own result if you tested alternatives] |
+| Chunk size 1000 / overlap 200 (configurable) | Keeps each chunk about a paragraph or two while avoiding cut-off facts at boundaries.
 | Top-k = 5 (configurable) | Enough context to combine facts across documents without filling the prompt with noise. |
 | Separate Validator step | Catches answers with no supporting chunk before they reach the user, and returns "insufficient evidence" instead of guessing. |
 | SQLite for metadata, ChromaDB for vectors | Simple local setup; each store does one job. Swappable for Postgres and a hosted vector DB. |
